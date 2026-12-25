@@ -1,4 +1,5 @@
-// Everything the site says lives here. Edit this file to change the text.
+// Everything the site says lives here, for every flavor. Edit this file to change the text.
+// The stops on the road trip have their own short versions in roadTrip.ts.
 
 export const links = {
   resume: '/Tollan_Berhanu_Resume.pdf',
@@ -16,6 +17,10 @@ export const intro =
 
 export interface Job {
   company: string;
+  /** Which drawing goes with it, from lib/scenery.ts. */
+  scene: 'sunnyvale' | 'lab' | 'idaho' | 'amsterdam' | 'addis';
+  /** The short version. The points below it open on request. */
+  story: string;
   role: string;
   when: string;
   where: string;
@@ -25,6 +30,8 @@ export interface Job {
 export const jobs: Job[] = [
   {
     company: 'Uber',
+    scene: 'sunnyvale',
+    story: 'I rebuilt the AI support agent for a platform used by more than 2,000 engineers. Its answers got 50% more accurate, and on-call workload dropped by 30%.',
     role: 'Software Engineering Intern',
     when: 'May to August 2026',
     where: 'Sunnyvale, CA',
@@ -37,6 +44,8 @@ export const jobs: Job[] = [
   },
   {
     company: 'Idaho National Laboratory',
+    scene: 'lab',
+    story: 'I built FORESIGHT AI, a group of AI agents that work out how a disruption spreads through critical mineral supply chains. Every answer cites its sources.',
     role: 'AI/ML Intern',
     when: 'November 2025 to April 2026',
     where: 'Idaho Falls, ID',
@@ -49,6 +58,8 @@ export const jobs: Job[] = [
   },
   {
     company: 'University of Idaho',
+    scene: 'idaho',
+    story: 'I created AE3GIS, which turns a network diagram into a running lab where students practice attacking and defending industrial systems. It’s live on the university network now.',
     role: 'Graduate Research Assistant',
     when: 'August 2024 to December 2026',
     where: 'Idaho Falls, ID',
@@ -62,6 +73,8 @@ export const jobs: Job[] = [
   },
   {
     company: 'SingularityNET',
+    scene: 'amsterdam',
+    story: 'I built a search engine that finds chat messages by what they mean, and it answered more than 10,000 queries a month. I also led a team of five on a chatbot for biomedical researchers.',
     role: 'Software Engineer',
     when: 'February 2023 to July 2024',
     where: 'Amsterdam, Netherlands',
@@ -74,6 +87,8 @@ export const jobs: Job[] = [
   },
   {
     company: 'iCog Labs',
+    scene: 'addis',
+    story: 'I trained a model on gene expression data to tell types of leukemia apart. It got over 90% of them right.',
     role: 'Machine Learning Engineer Intern',
     when: 'October 2022 to January 2023',
     where: 'Addis Ababa, Ethiopia',
@@ -83,6 +98,8 @@ export const jobs: Job[] = [
 
 export interface Project {
   title: string;
+  /** Short name, for the homepage. */
+  name?: string;
   detail: string;
   about: string;
   href?: string;
@@ -91,29 +108,34 @@ export interface Project {
 export const projects: Project[] = [
   {
     title: 'AE3GIS: An Agile Emulated Educational Environment for Guided Industrial Security Training',
+    name: 'AE3GIS',
     detail: 'Future Internet, 2026',
     about: 'An open-source platform where students practice attacking and defending industrial control systems in virtual networks.',
     href: 'https://www.mdpi.com/1999-5903/18/3/166',
   },
   {
     title: 'Evaluating Agentic Penetration Testing Frameworks in Red vs Blue Exercises',
+    name: 'AI agents, red team against blue team',
     detail: 'SSRN, 2026',
     about: 'A study of how well AI agents work on both sides of a cyberattack, breaking into a network and then investigating the breach.',
   },
   {
     title: 'AgentRed: Towards an Agent-Based Approach to Automated Network Attack Traffic Generation',
+    name: 'AgentRed',
     detail: 'Algorithms, 2026',
     about: 'An AI agent that turns plain-language requests into realistic network attack traffic for cybersecurity research.',
     href: 'https://www.mdpi.com/1999-4893/19/1/43',
   },
   {
     title: 'FORESIGHT AI: Critical Mineral Supply Chain Analysis',
+    name: 'FORESIGHT AI',
     detail: 'IEEE Industrial Electronics Society Conference, 2026',
     about: 'An AI platform that draws on reports, news and research to assess supply risks and forecast prices for critical minerals.',
     href: 'https://inl.gov/feature-story/foresight-an-ai-enabled-framework-for-critical-materials-supply-chain-resilience/',
   },
   {
     title: 'CyCon: No-Code Machine Learning Platform',
+    name: 'CyCon',
     detail: 'National Science Foundation, 2024',
     about: 'A web app that lets researchers prepare data and build, train and evaluate machine learning models without writing code.',
   },

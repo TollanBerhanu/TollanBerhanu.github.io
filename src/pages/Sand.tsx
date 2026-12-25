@@ -36,7 +36,7 @@ const Sections = () => {
 };
 
 /** `data-solid` marks text that the dots can't pass through. The sheet simply lies on top of them. */
-const Index = () => (
+const Sand = () => (
   <>
     <Playground />
     <main>
@@ -99,4 +99,4 @@ const Index = () => (
   </>
 );
 
-export default Index;
+export default Sand;

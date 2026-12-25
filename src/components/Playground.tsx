@@ -86,6 +86,12 @@ const Playground = () => {
     writeButton.current?.focus();
   };
 
+  // The colors belong to this page only.
+  useEffect(() => () => {
+    document.documentElement.style.removeProperty('--ground');
+    document.documentElement.style.removeProperty('--ink');
+  }, []);
+
   return (
     <>
       <canvas ref={canvas} className={small ? 'dots dim' : 'dots'} aria-hidden="true" />
@@ -101,7 +107,11 @@ const Playground = () => {
             e.preventDefault();
             swarm.current?.burst(window.innerWidth / 2, window.innerHeight * 0.4, 20);
           }}
-          onKeyDown={(e) => e.key === 'Escape' && stopWriting()}
+          onKeyDown={(e) => {
+            if (e.key !== 'Escape') return;
+            e.preventDefault();
+            stopWriting();
+          }}
         >
           <label className="sr-only" htmlFor="word">Words for the dots to spell</label>
           <input id="word" ref={word} maxLength={40} autoComplete="off" placeholder="Type anything" onChange={(e) => swarm.current?.setWord(e.target.value)} />

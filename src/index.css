@@ -1,9 +1,14 @@
-/* --ground and --ink follow the color button. The palettes are in lib/swarm.ts. */
+/* --ground and --ink are the page's two main colors. Each flavor sets its own; on Sand they
+   follow the color button, with palettes in lib/swarm.ts. */
 :root {
-  --ground: #121212;
-  --ink: #f4f1e6;
+  --ground: #fff;
+  --ink: #15161c;
   --display: Unbounded, Verdana, sans-serif;
   --text: 'Public Sans', system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root { --ground: #101116; --ink: #f1f2f6; }
 }
 
 * { box-sizing: border-box; min-width: 0; }
@@ -59,7 +64,7 @@ dd { margin: 0; }
 /* lvh keeps the dots from stretching when a phone's address bar slides away. */
 .dots { position: fixed; inset: 0 auto auto 0; z-index: -1; width: 100%; height: 100vh; height: 100lvh; transition: opacity 0.6s; }
 .dots.dim { opacity: 0.6; }
-.hint { position: fixed; right: max(18px, 6vw); top: 24px; font-weight: 700; pointer-events: none; }
+.hint { position: fixed; right: max(18px, 6vw); top: 76px; font-weight: 700; pointer-events: none; }
 .dock { position: fixed; right: max(18px, 6vw); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 5; display: flex; max-width: calc(100vw - 16px); border-radius: 6px; background: var(--ink); color: var(--ground); }
 .dock button { min-height: 48px; padding: 0 15px; border: 0; border-radius: 6px; background: none; font-size: 15px; font-weight: 600; white-space: nowrap; }
 .dock button[aria-pressed='true'] { background: var(--ground); color: var(--ink); box-shadow: inset 0 0 0 3px var(--ink); }

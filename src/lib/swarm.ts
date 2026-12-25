@@ -65,7 +65,7 @@ const ASLEEP = 12;
 /** Grains that fit in one cell of a sand pile. */
 const GRAINS = 3;
 const TAU = Math.PI * 2;
-const INTERACTIVE = 'a, button, input, form, p, li, h1, h2, h3, [data-dock], .sheet';
+const INTERACTIVE = 'a, button, input, form, p, li, h1, h2, h3, [data-dock], .sheet, .flavors';
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 const rand = Math.random;
