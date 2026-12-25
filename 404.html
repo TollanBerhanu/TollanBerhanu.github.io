@@ -19,7 +19,7 @@
       (function redirectToRoot() {
         var target = window.location.pathname + window.location.search + window.location.hash;
         sessionStorage.setItem('gh_redirect', target);
-        window.location.replace('/');
+        window.location.replace('/?' + Date.now());
       })();
     </script>
   </head>
