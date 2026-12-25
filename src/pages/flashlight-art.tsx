@@ -122,3 +122,88 @@ export const Poster = () => (
     <text x="150" y="52" textAnchor="middle" fontSize="40" fontWeight="700" fill="#4a2350" fontFamily="Unbounded, Verdana, sans-serif" letterSpacing="-2">Road trip</text>
   </svg>
 );
+
+// ------------------------------------------------------------- characters
+
+export const Ghost = () => (
+  <svg viewBox="0 0 120 150" aria-hidden="true">
+    <path className="sheet-tail" d="M12 62a48 48 0 0 1 96 0v70q-8 14-16 0t-16 0-16 0-16 0-16 0-16 0z" fill="#eafff6" />
+    <path d="M84 24a48 48 0 0 1 24 38v70q-8 14-16 0-4-7-8-7 14-52 0-101z" fill="#bfe8da" />
+    <ellipse cx="44" cy="62" rx="7" ry="10" fill="#17342e" /><ellipse cx="76" cy="62" rx="7" ry="10" fill="#17342e" />
+    <circle cx="46" cy="58" r="2.5" fill="#fff" /><circle cx="78" cy="58" r="2.5" fill="#fff" />
+    <ellipse cx="60" cy="84" rx="6" ry="8" fill="#17342e" />
+    <circle cx="32" cy="78" r="6" fill="#ff9dbb88" /><circle cx="88" cy="78" r="6" fill="#ff9dbb88" />
+  </svg>
+);
+
+export const Spider = () => (
+  <svg viewBox="0 0 90 80" aria-hidden="true">
+    <g fill="none" stroke="#1d1a28" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M30 40 12 26 4 40M30 46 8 46 2 60M32 52 14 62 14 76" /><path d="M60 40 78 26 86 40M60 46 82 46 88 60M58 52 76 62 76 76" />
+    </g>
+    <circle cx="45" cy="34" r="24" fill="#2f2b40" /><path d="M56 13a24 24 0 0 1 0 42 40 40 0 0 0 0-42z" fill="#1d1a28" />
+    <circle cx="45" cy="57" r="13" fill="#2f2b40" />
+    <circle cx="39" cy="56" r="5.5" fill="#fff" /><circle cx="51" cy="56" r="5.5" fill="#fff" /><circle cx="40" cy="58" r="2.5" fill="#11101a" /><circle cx="50" cy="58" r="2.5" fill="#11101a" />
+    <path d="M40 65q5 4 10 0" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
+  </svg>
+);
+
+export const Duck = () => (
+  <svg viewBox="0 0 130 116" aria-hidden="true">
+    <ellipse cx="66" cy="110" rx="50" ry="5" fill="#0003" />
+    <path d="M14 66q4 42 52 42 52 0 54-46 0-10-8-6-14 8-34 2-18-6-30 2-16 10-34 6z" fill="#ffd23f" />
+    <path d="M118 56q2 52-52 52-30 0-44-18 60 14 96-34z" fill="#e8ac1c" />
+    <circle cx="46" cy="36" r="29" fill="#ffd23f" /><path d="M66 15a29 29 0 0 1-8 47q14-22 8-47z" fill="#e8ac1c" />
+    <path d="M20 38Q0 36 2 46q10 8 24 2z" fill="#ff7d3c" /><path d="M4 45q10 4 22 1l0 3q-14 5-23-2z" fill="#c9541c" />
+    <circle cx="34" cy="29" r="6" fill="#1b1a22" /><circle cx="32" cy="27" r="2" fill="#fff" />
+    <path d="M66 78q20-10 36 0-8 16-24 14-10-2-12-14z" fill="#ffe27a" />
+  </svg>
+);
+
+/** The cow from the road trip, painted in oils. Her eyes move. */
+export const Portrait = () => (
+  <svg viewBox="0 0 230 280" aria-hidden="true">
+    <path d="M8 12h222v268H8z" fill="#0004" /><path d="M0 0h222v268H0z" fill="#c9962e" /><path d="M10 10h202v248H10z" fill="#8f6518" /><path d="M18 18h186v232H18z" fill="#3f2f2a" />
+    <path d="M18 18h186v232H18z" fill="#6b4a3a" opacity="0.5" />
+    <path d="M40 250q8-54 72-54t72 54z" fill="#5b1f2e" />
+    <g fill="#fffaf0">{[56, 74, 92, 111, 130, 148, 166].map((x, i) => <ellipse key={x} cx={x} cy={204 + Math.abs(i - 3) * -3} rx="14" ry="17" />)}</g>
+    <path d="M58 92Q40 64 54 40M164 92q18-28 4-52" fill="none" stroke="#f1e6cc" strokeWidth="12" strokeLinecap="round" />
+    <path d="M62 104q-34-14-40 4 14 20 44 14zM160 104q34-14 40 4-14 20-44 14z" fill="#8a4f2c" />
+    <path d="M62 96q4-30 49-30t49 30q2 60-14 84-12 16-35 16t-35-16q-16-24-14-84z" fill="#a86238" />
+    <path d="M96 68h30l-6 78h-18z" fill="#f4e6d2" />
+    <ellipse cx="111" cy="170" rx="36" ry="25" fill="#e9c9a8" /><ellipse cx="97" cy="168" rx="5" ry="7" fill="#7a5240" /><ellipse cx="125" cy="168" rx="5" ry="7" fill="#7a5240" />
+    <path d="M94 184q17 8 34 0" fill="none" stroke="#7a5240" strokeWidth="3" strokeLinecap="round" />
+    <circle cx="82" cy="118" r="12" fill="#fff" /><circle cx="140" cy="118" r="12" fill="#fff" />
+    <g className="stare"><circle cx="82" cy="118" r="6.5" fill="#1b1412" /><circle cx="140" cy="118" r="6.5" fill="#1b1412" /></g>
+    <path d="M68 108q14-10 28 0M126 108q14-10 28 0" fill="none" stroke="#7d4424" strokeWidth="6" strokeLinecap="round" />
+    <path d="M72 262h78v18H72z" fill="#e3b94c" /><path d="M84 271h54" stroke="#7a5615" strokeWidth="3" strokeDasharray="9 4" />
+  </svg>
+);
+
+export const Mouse = () => (
+  <svg viewBox="0 0 96 56" aria-hidden="true">
+    <path d="M12 42Q-6 40 2 24q4-8 10-4" fill="none" stroke="#d99aa6" strokeWidth="3.5" strokeLinecap="round" />
+    <path d="M8 48q0-32 36-32 18 0 30 14 10 6 16 14 2 6-6 6H14q-6 0-6-2z" fill="#a9a4b8" /><path d="M8 48q18 0 82-4 2 6-6 6H14q-6 0-6-2z" fill="#857f97" />
+    <circle cx="58" cy="17" r="12" fill="#a9a4b8" /><circle cx="58" cy="18" r="7.5" fill="#e5b3bf" />
+    <circle cx="75" cy="33" r="3.5" fill="#16141f" /><circle cx="91" cy="43" r="3.5" fill="#e98ba0" />
+    <g className="feet" stroke="#e5b3bf" strokeWidth="5" strokeLinecap="round"><path d="M26 49v4M64 49v4" /></g>
+  </svg>
+);
+
+/** The robot from Break in, off duty. */
+export const Sleeper = () => (
+  <svg viewBox="0 0 220 170" aria-hidden="true">
+    <ellipse cx="108" cy="162" rx="98" ry="7" fill="#0004" />
+    <path d="M58 52V34" stroke="#a3302a" strokeWidth="6" /><circle cx="58" cy="30" r="8" fill="#ff8d7a" />
+    <rect x="14" y="50" width="92" height="70" rx="18" fill="#e8503f" /><path d="M90 52q16 4 16 18v32q0 18-18 18 10-32 2-68z" fill="#b93a2e" />
+    <rect x="24" y="68" width="66" height="34" rx="17" fill="#10152e" />
+    <g className="asleep" stroke="#fff" strokeWidth="4" strokeLinecap="round"><path d="M36 87h12M66 87h12" /></g>
+    <g className="awake" fill="#fff"><circle cx="42" cy="85" r="7" /><circle cx="72" cy="85" r="7" /></g>
+    <path d="M44 162q-10-46 34-60 60-22 108 8 26 18 22 52z" fill="#5f86d8" /><path d="M208 162q4-34-22-52-14-9-30-14 30 22 16 66z" fill="#4568b4" />
+    <path d="M60 116q50-26 120 0M52 138q70-22 146 0" fill="none" stroke="#fff" strokeWidth="5" opacity="0.55" />
+  </svg>
+);
+
+export const Paw = () => (
+  <svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="27" rx="9" ry="8" /><ellipse cx="7" cy="18" rx="4" ry="5.5" /><ellipse cx="15" cy="9" rx="4" ry="5.5" /><ellipse cx="26" cy="9" rx="4" ry="5.5" /><ellipse cx="34" cy="18" rx="4" ry="5.5" /></svg>
+);

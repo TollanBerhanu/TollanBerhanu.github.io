@@ -428,3 +428,80 @@ export const cow = (c: C, step: number) => {
   dot(c, '#17171c', 70, -88, 3.5);
   dot(c, '#7a4a2c', 44, -96, 11, 5);
 };
+
+/** Someone pouring coffee from a jebena, the clay pot, under an awning. */
+export const coffeeStand = (c: C, time: number, pouring: boolean) => {
+  dot(c, '#0002', 0, 3, 108, 7);
+  line(c, '#6b4a2f', 6, [-84, 0], [-84, -124]);
+  line(c, '#6b4a2f', 6, [84, 0], [84, -124]);
+  for (let i = 0; i < 8; i++) {
+    const x = -96 + i * 24;
+    poly(c, ['#2f9e55', '#ffd23f', '#e0433a'][i % 3], [x, -150], [x + 24, -150], [x + 24, -118], [x, -118]);
+    dot(c, ['#2f9e55', '#ffd23f', '#e0433a'][i % 3], x + 12, -118, 12, 8);
+  }
+  box(c, '#4f3524', -100, -156, 200, 9, 4);
+  // The cook, in a white dress with a colored hem
+  poly(c, '#fffaf0', [-46, 0], [6, 0], [-6, -62], [-34, -62]);
+  poly(c, '#2f9e55', [-46, 0], [6, 0], [4, -9], [-44, -9]);
+  box(c, '#ffd23f', -43, -13, 46, 4);
+  dot(c, '#7a4a30', -20, -76, 12, 14);
+  dot(c, '#1d1512', -21, -84, 14, 10);
+  dot(c, '#1d1512', -32, -76, 5, 10);
+  const lift = pouring ? -14 : 0;
+  line(c, '#7a4a30', 7, [-12, -56], [10, -50 + lift * 0.4], [26, -58 + lift]);
+  // Table and cups
+  box(c, '#8b5e3a', 8, -34, 78, 7, 3);
+  line(c, '#6b4429', 5, [16, -28], [16, 0]);
+  line(c, '#6b4429', 5, [78, -28], [78, 0]);
+  [46, 60, 74].forEach((x) => {
+    box(c, '#fff', x - 5, -42, 10, 8, 3);
+    box(c, '#e0433a', x - 5, -39, 10, 2);
+  });
+  at(c, 28, -62 + lift, 1, () => {
+    c.rotate(pouring ? 0.55 : 0);
+    dot(c, '#231815', 0, 6, 13, 12);
+    poly(c, '#231815', [-4, -2], [4, -2], [3, -20], [-3, -20]);
+    line(c, '#231815', 4, [10, 2], [20, -6]);
+    line(c, '#231815', 3.5, [-4, -16], [-14, -8], [-11, 4]);
+  });
+  if (pouring) line(c, '#4a2413', 3, [46, -70], [46, -42]);
+  for (let i = 0; i < 4; i++) {
+    const k = (time * 0.5 + i / 4) % 1;
+    c.globalAlpha = (1 - k) * 0.6;
+    dot(c, '#fff', 56 + Math.sin(k * 6 + i) * 6, -48 - k * 46, 4 + k * 7);
+  }
+  c.globalAlpha = 1;
+};
+
+/** Someone on a bicycle who isn't going to let the rain stop them. */
+export const cyclist = (c: C, time: number) => {
+  const spin = time * 7;
+  dot(c, '#0002', 0, 2, 46, 5);
+  [-26, 26].forEach((x) => {
+    c.strokeStyle = '#20242c';
+    c.lineWidth = 4;
+    c.beginPath();
+    c.arc(x, -17, 17, 0, 7);
+    c.stroke();
+    line(c, '#5d6470', 1.5, [x - Math.cos(spin) * 15, -17 - Math.sin(spin) * 15], [x + Math.cos(spin) * 15, -17 + Math.sin(spin) * 15]);
+  });
+  line(c, '#e07a2c', 4, [-26, -17], [-8, -42], [18, -42], [0, -17], [-26, -17]);
+  line(c, '#e07a2c', 4, [26, -17], [17, -52], [27, -55]);
+  const [fx, fy] = [Math.cos(spin) * 9, -17 + Math.sin(spin) * 9];
+  line(c, '#2b3a63', 8, [-9, -54], [8, -38], [fx, fy]);
+  line(c, '#d6483c', 15, [-8, -58], [2, -84]);
+  dot(c, '#e8b48c', 6, -103, 10, 11);
+  dot(c, '#5a3a22', 4, -109, 11, 8);
+  line(c, '#d6483c', 6, [2, -80], [16, -72], [24, -56]);
+  // An umbrella in the other hand
+  line(c, '#d6483c', 6, [0, -82], [12, -92]);
+  line(c, '#20242c', 3, [12, -88], [10, -146]);
+  c.fillStyle = '#ffd23f';
+  c.beginPath();
+  c.ellipse(10, -136, 48, 30, 0, Math.PI, 0);
+  c.fill();
+  c.fillStyle = '#e3a91c';
+  c.beginPath();
+  c.ellipse(10, -136, 17, 30, 0, Math.PI, 0);
+  c.fill();
+};

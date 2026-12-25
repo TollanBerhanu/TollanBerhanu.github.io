@@ -1,0 +1,19 @@
+/* The links page and the wrong-address page: the homepage's landscape, with cards on it. */
+.home .cards { padding-block: clamp(36px, 9vh, 96px) 210px; }
+.home .cards h1 { font-size: clamp(34px, 6vw, 84px); }
+.home .cards p { margin-top: 14px; font-size: clamp(17px, 1.5vw, 21px); font-weight: 500; }
+.home .cards ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: min(100%, 720px); margin-top: clamp(22px, 4vh, 38px); }
+.home .cards li a { display: flex; align-items: center; gap: 15px; height: 100%; padding: 11px 16px 11px 11px; border-radius: 16px; background: #fff; color: #141a35; text-decoration: none; box-shadow: 0 3px 0 #0d143024; transition: transform 0.18s; }
+.home .cards li a:hover { transform: translateY(-3px); color: #141a35; }
+.home .cards li a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.home .cards li svg { flex: none; width: 50px; height: 50px; border-radius: 12px; }
+.home .cards li span { font-size: 16px; line-height: 1.35; color: #525a78; overflow-wrap: anywhere; }
+.home .cards li b { display: block; font-size: 19px; color: #141a35; }
+@media (max-width: 640px) {
+  .home .cards { padding-bottom: 235px; }
+  .home .cards ul { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  .home .cards li a { padding-block: 8px; }
+  .home .cards li svg { width: 44px; height: 44px; }
+}
+.home .cards .button:hover { color: #fff; }
+.home .cards:is(.sunset, .night) .button:hover { color: #0d1430; }

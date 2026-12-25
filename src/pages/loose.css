@@ -1,0 +1,54 @@
+/* One screen where everything has a body. lib/loose-layout.ts sets it out, and lib/loose.ts lets it fall. */
+:root:has(.loose) { --ground: #ffc93c; --ink: #1d1638; color-scheme: light; }
+.loose { position: fixed; inset: 0; overflow: hidden; background: #ffc93c; color: #1d1638; user-select: none; -webkit-user-select: none; }
+.loose [data-loose] { position: absolute; z-index: 1; margin: 0; cursor: grab; touch-action: none; will-change: transform; }
+.loose .held { z-index: 9; cursor: grabbing; }
+.loose :focus-visible { outline: 3px solid #1d1638; outline-offset: 3px; z-index: 8; }
+
+.loose h1 { width: auto; letter-spacing: 0; }
+.loose .letter { font-size: var(--name); line-height: 0.94; text-align: center; white-space: nowrap; }
+.loose .slip { padding: 0.75em 1em; border-radius: 4px; background: #fff; font-size: var(--slip); font-weight: 500; line-height: 1.42; box-shadow: 0 3px 0 #1d163826; }
+.loose .pill { display: grid; place-items: center; border-radius: 21px; background: #1d1638; color: #fff; font-size: 16px; font-weight: 700; text-decoration: none; }
+.loose .pill:hover { background: #45388a; }
+.loose .photo { display: flex; flex-direction: column; padding: 6px 6px 0; border: 0; border-radius: 5px; background: #fff; color: inherit; box-shadow: 0 3px 0 #1d163826; }
+.loose .photo:hover { background: #1d1638; color: #fff; }
+.loose .photo :is(canvas, .art) { flex: 1; display: block; width: 100%; height: 0; min-height: 0; pointer-events: none; }
+.loose .photo span { flex: none; padding: 4px 2px 6px; overflow: hidden; font-size: var(--label); font-weight: 700; line-height: 1.3; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
+.loose .van canvas { display: block; width: 100%; height: 100%; transform: scaleX(var(--facing, 1)); }
+.loose .bag { display: grid; place-items: center; border-radius: 6px; background: var(--bag); font-size: var(--bag-text); font-weight: 700; white-space: nowrap; box-shadow: inset 0 -4px #0000001f; }
+.loose .bag::before { content: ''; position: absolute; left: calc(50% - 11px); top: -7px; width: 22px; height: 7px; border: 3.5px solid var(--bag); border-bottom: 0; border-radius: 5px 5px 0 0; }
+.loose .bag:nth-of-type(5n + 1) { --bag: #ff8a66; }
+.loose .bag:nth-of-type(5n + 2) { --bag: #8fb0ff; }
+.loose .bag:nth-of-type(5n + 3) { --bag: #58cf98; }
+.loose .bag:nth-of-type(5n + 4) { --bag: #ff9dbb; }
+.loose .bag:nth-of-type(5n) { --bag: #7fdcea; }
+.loose .sun { border-radius: 50%; background: radial-gradient(circle at 36% 32%, #fff 0 12%, #fff6cf 13% 100%); box-shadow: inset -0.7vh -0.7vh 0 #ffdf8e; }
+.loose .cloud { border-radius: 20px; background: linear-gradient(#0000 42%, #fff 42%); }
+.loose .cloud::before, .loose .cloud b { content: ''; position: absolute; bottom: 12%; left: 17%; width: 40%; aspect-ratio: 1; border-radius: 50%; background: #fff; }
+.loose .cloud b { left: 48%; width: 31%; }
+
+:where(.loose) .bench { position: absolute; inset: auto 0 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 10px 24px; min-height: 72px; box-sizing: border-box; padding: 12px 3vw max(12px, env(safe-area-inset-bottom)); background: #1d1638; color: #fff; }
+:where(.loose) .bench p { font-weight: 600; }
+:where(.loose) .bench div { display: flex; gap: 8px; }
+:where(.loose) .bench button, .loose dialog button { min-height: 46px; padding: 0 18px; border: 0; border-radius: 23px; background: #ffffff1f; color: #fff; font-size: 16px; font-weight: 700; }
+:where(.loose) .bench button:first-child { background: #ffc93c; color: #1d1638; }
+:where(.loose) .bench button:hover { background: #ffffff3d; }
+:where(.loose) .bench button:first-child:hover { background: #ffdc80; }
+:where(.loose) .bench :focus-visible { outline-color: #fff; }
+
+.loose dialog { width: min(560px, calc(100vw - 28px)); max-height: calc(100vh - 40px); max-height: calc(100svh - 40px); padding: 0; border: 0; border-radius: 18px; background: #fff; color: #1d1638; user-select: text; -webkit-user-select: text; }
+.loose dialog::backdrop { background: #1d163899; }
+.loose dialog > div { padding: 26px 28px 24px; }
+.loose dialog h2 { font-size: 28px; }
+.loose dialog p { margin-top: 11px; }
+.loose dialog .detail { display: block; margin-top: 5px; color: #5c5675; font-size: 16px; }
+.loose dialog button { margin-top: 20px; background: #1d1638; }
+
+@media (max-width: 860px) {
+  .loose .pill { font-size: 14px; }
+  .loose .photo { padding: 4px 4px 0; }
+  .loose .photo span { padding: 2px 1px 4px; }
+  :where(.loose) .bench { flex-direction: column; justify-content: center; min-height: 110px; font-size: 15px; }
+  :where(.loose) .bench div { gap: 6px; }
+  :where(.loose) .bench button { min-height: 44px; padding: 0 14px; font-size: 15px; }
+}

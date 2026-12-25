@@ -3,10 +3,11 @@
 .flavors > button:hover { background: #2a2c36; }
 .flavors :focus-visible { outline-color: #6f86ff; outline-offset: 3px; }
 .flavors nav { position: absolute; top: 52px; right: 0; width: min(330px, calc(100vw - 28px)); padding: 8px; border-radius: 14px; background: #15161c; color: #fff; box-shadow: 0 0 0 1px #ffffff2e, 0 20px 50px rgb(0 0 0 / 40%); }
-.flavors nav a { display: block; padding: 10px 12px; border-radius: 8px; color: inherit; text-decoration: none; }
+.flavors nav a { display: flex; align-items: center; gap: 13px; padding: 9px 10px; border-radius: 8px; color: inherit; text-decoration: none; }
 .flavors nav a:hover { background: #ffffff1a; }
 .flavors nav a[aria-current] { background: #fff; color: #15161c; }
-.flavors nav b, .flavors nav span { display: block; }
-.flavors nav span { font-size: 15px; opacity: 0.85; }
-.flavors nav p { margin: 6px 12px 8px; padding-top: 10px; border-top: 1px solid #ffffff2e; font-size: 14px; opacity: 0.85; }
+.flavors nav a svg { flex: none; width: 42px; height: 42px; border-radius: 11px; }
+.flavors nav a:hover svg { transform: rotate(-5deg) scale(1.06); }
+.flavors nav b { display: block; font-size: 16px; }
+.flavors nav span { font-size: 15px; line-height: 1.35; }
 @media print { .flavors { display: none; } }

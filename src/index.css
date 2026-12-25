@@ -1,5 +1,4 @@
-/* --ground and --ink are the page's two main colors. Each flavor sets its own; on Sand they
-   follow the color button, with palettes in lib/swarm.ts. */
+/* --ground and --ink are the page's two main colors. Each page sets its own. */
 :root {
   --ground: #fff;
   --ink: #15161c;
@@ -28,51 +27,25 @@ button { cursor: pointer; }
 
 /* Text */
 main { transition: opacity 0.35s, visibility 0.35s; }
-.hero, .short, .contact, .sheet { padding-inline: max(18px, 6vw); }
-.hero, .short { min-height: 100vh; min-height: 100svh; padding-block: clamp(48px, 11vh, 120px) 130px; }
+.hero { padding-inline: max(18px, 6vw); }
+.hero { min-height: 100vh; min-height: 100svh; padding-block: clamp(48px, 11vh, 120px) 130px; }
 .intro { max-width: 32em; margin-top: clamp(20px, 3.5vh, 36px); font-size: clamp(18px, 1.55vw, 22px); line-height: 1.5; }
 .links { display: flex; flex-wrap: wrap; gap: 0 24px; width: fit-content; margin-top: 14px; }
 .links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 
-/* The résumé lies on top of the dots, so they never get in the way of reading. */
-.sheet { --soft: color-mix(in srgb, var(--ink) 88%, var(--ground)); width: min(100%, 6vw + 760px); padding-right: 56px; padding-bottom: 72px; background: color-mix(in srgb, var(--ink) 6%, var(--ground)); transition: background 0.5s; }
-.sheet section { padding-top: 56px; scroll-margin-top: 48px; }
-.sheet nav { position: sticky; top: 0; z-index: 1; display: flex; gap: 26px; margin-inline: calc(-1 * max(18px, 6vw)) -56px; padding-inline: max(18px, 6vw) 56px; overflow-x: auto; scrollbar-width: none; background: inherit; box-shadow: 0 1px color-mix(in srgb, var(--ink) 22%, var(--ground)); }
-.sheet nav a { flex: none; padding-block: 15px; font-size: 15px; font-weight: 600; line-height: 26px; text-decoration: none; }
-.sheet nav a:hover { text-decoration: underline; text-decoration-thickness: 1.5px; }
-.sheet nav a[aria-current] { box-shadow: inset 0 -3px var(--ink); }
-.sheet nav a:focus-visible { outline-offset: -4px; }
 .entry { margin-top: 44px; }
 h2 + .entry { margin-top: 28px; }
 .detail { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; margin-top: 2px; font-size: 16px; color: var(--soft); }
 .detail b { font-weight: 600; color: var(--ink); }
 .detail + p { margin-top: 6px; }
 ul { margin-top: 12px; padding: 0; list-style: none; }
-.sheet li { position: relative; margin-top: 9px; padding-left: 20px; }
-.sheet li::before { content: ''; position: absolute; left: 2px; top: 0.62em; width: 5px; height: 5px; background: var(--soft); }
 dl { margin: 26px 0 0; }
 dl div { display: grid; grid-template-columns: 170px 1fr; gap: 0 20px; padding-block: 11px; box-shadow: 0 -1px color-mix(in srgb, var(--ink) 22%, var(--ground)); }
 dt { font-weight: 700; }
 dd { margin: 0; }
-.contact { padding-block: 28vh 40vh; }
 .mail { font: 700 clamp(21px, 3.7vw, 52px) / 1.2 var(--display); letter-spacing: -0.05em; overflow-wrap: anywhere; }
-.list { width: fit-content; margin-top: 28px; }
-.list li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; min-height: 48px; margin: 0; padding: 0; }
-.list a { display: inline-flex; align-items: center; min-height: 44px; font-size: 20px; font-weight: 700; }
 
-/* Dots and their controls */
-/* lvh keeps the dots from stretching when a phone's address bar slides away. */
-.dots { position: fixed; inset: 0 auto auto 0; z-index: -1; width: 100%; height: 100vh; height: 100lvh; transition: opacity 0.6s; }
-.dots.dim { opacity: 0.6; }
-.hint { position: fixed; right: max(18px, 6vw); top: 76px; font-weight: 700; pointer-events: none; }
-.dock { position: fixed; right: max(18px, 6vw); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 5; display: flex; max-width: calc(100vw - 16px); border-radius: 6px; background: var(--ink); color: var(--ground); }
-.dock button { min-height: 48px; padding: 0 15px; border: 0; border-radius: 6px; background: none; font-size: 15px; font-weight: 600; white-space: nowrap; }
-.dock button[aria-pressed='true'] { background: var(--ground); color: var(--ink); box-shadow: inset 0 0 0 3px var(--ink); }
-.dock button:hover { text-decoration: underline; }
-.dock :focus-visible { outline-color: var(--ground); outline-offset: -6px; }
-.dock .icon { padding: 0 13px; }
-.dock svg { display: block; }
-.dock i { width: 1px; margin-block: 12px; background: var(--ground); opacity: 0.35; }
+/* The box for writing in sand */
 .pen { position: fixed; right: max(18px, 6vw); bottom: 82px; z-index: 5; display: flex; gap: 8px; width: min(440px, calc(100vw - 24px)); }
 .pen input, .pen button { height: 52px; border: 3px solid var(--ink); border-radius: 6px; background: var(--ground); font-weight: 600; }
 .pen input { flex: 1; padding: 0 14px; font-size: 18px; }
@@ -80,12 +53,6 @@ dd { margin: 0; }
 .pen button { padding: 0 16px; }
 .writing main { opacity: 0; visibility: hidden; }
 
-/* The sheet covers the dots here, so there's nothing to play with while reading. */
-@media (max-width: 1000px) {
-  .sheet { width: 100%; padding-right: max(18px, 6vw); }
-  .sheet nav { margin-right: calc(-1 * max(18px, 6vw)); padding-right: max(18px, 6vw); }
-  .dock.aside { display: none; }
-}
 /* The top of the sheet shows at the bottom of the first screen. */
 @media (min-width: 1001px) {
   .hero { min-height: calc(100vh - 57px); }
@@ -93,14 +60,9 @@ dd { margin: 0; }
 @media (max-width: 640px) {
   .detail { display: block; font-size: 15px; }
   .detail b { display: block; }
-  .sheet nav { gap: 17px; }
-  .sheet nav a { font-size: 14px; }
   dl div { display: block; }
   .links { gap: 0 18px; }
-  .hint { display: none; }
-  .dock, .pen { right: 50%; transform: translateX(50%); }
-  .dock button { padding: 0 9px; font-size: 14px; }
-  .dock .icon { padding: 0 8px; }
+  .pen { right: 50%; transform: translateX(50%); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -108,5 +70,5 @@ dd { margin: 0; }
 }
 @media print {
   :root { --ground: #fff !important; --ink: #000 !important; }
-  .dots, .dock, .hint, .pen { display: none; }
+  .pen { display: none; }
 }

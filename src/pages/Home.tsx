@@ -1,20 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import Land from '@/components/Land';
 import { education, email, intro, jobs, links, projects, skills } from '@/content/profile';
 import type { Stop } from '@/content/roadTrip';
-import { HOURS, Landscape, Postcard, type Hour } from '@/lib/postcard';
+import { hourNow, HOURS, Postcard } from '@/lib/postcard';
 import { ProjectArt } from './home-art';
 import './home.css';
 
 const isStill = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/** The page opens at the visitor's own time of day. */
-const hourNow = (): Hour => {
-  const h = new Date().getHours();
-  if (h >= 5 && h < 10) return 'dawn';
-  if (h >= 10 && h < 17) return 'day';
-  return h >= 17 && h < 20 ? 'sunset' : 'night';
-};
 
 const Scene = ({ id }: { id: Stop['id'] }) => {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -26,20 +19,10 @@ const Scene = ({ id }: { id: Stop['id'] }) => {
 };
 
 const Hero = () => {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const land = useRef<Landscape>();
   const [hour, setHour] = useState(hourNow);
-  const first = useRef(hour);
-
-  useEffect(() => {
-    land.current = new Landscape(canvas.current!, isStill(), first.current);
-    return () => land.current?.destroy();
-  }, []);
-  useEffect(() => land.current?.setHour(hour), [hour]);
-
   return (
     <header className={`top ${hour}`}>
-      <canvas ref={canvas} aria-hidden="true" onClick={() => land.current?.hop()} />
+      <Land hour={hour} />
       <nav aria-label="Sections">
         <a href="#work">Work</a>
         <a href="#projects">Projects</a>

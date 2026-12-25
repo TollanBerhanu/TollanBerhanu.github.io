@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Icon } from './icons';
 import { flavors } from './list';
 import './flavors.css';
 
@@ -46,11 +47,10 @@ const Flavors = () => {
         <nav aria-label="Flavors">
           {flavors.map((f) => (
             <Link key={f.path} to={f.path} aria-current={pathname === f.path ? 'page' : undefined} onClick={() => setOpen(false)}>
-              <b>{f.name}</b>
-              <span>{f.about}</span>
+              <Icon of={f.name} />
+              <span><b>{f.name}</b>{f.about}</span>
             </Link>
           ))}
-          <p>Same site, different ways to look around. Escape brings you back home.</p>
         </nav>
       )}
     </div>

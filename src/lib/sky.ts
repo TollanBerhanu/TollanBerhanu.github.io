@@ -61,16 +61,22 @@ export interface View {
   peaks: number;
   /** Where the sun is, and how low: 1 is setting. */
   sun: { x: number; y: number; low: number };
+  /** Leaves the sky itself see-through, for Sand, which only has grains where there's something to draw. */
+  bare?: boolean;
+  /** How much the clouds hide the sun, from 0 to 1. */
+  haze?: number;
 }
 
 export const drawSky = (c: C, light: Light, v: View) => {
   const { width: w, height: h, base, scale: s, camera, time, sun } = v;
   const { top, bottom, far, near, night } = light;
-  const sky = c.createLinearGradient(0, 0, 0, base);
-  sky.addColorStop(0, top);
-  sky.addColorStop(1, bottom);
-  c.fillStyle = sky;
-  c.fillRect(0, 0, w, h);
+  if (!v.bare) {
+    const sky = c.createLinearGradient(0, 0, 0, base);
+    sky.addColorStop(0, top);
+    sky.addColorStop(1, bottom);
+    c.fillStyle = sky;
+    c.fillRect(0, 0, w, h);
+  }
 
   if (night > 0.25) {
     for (let i = 0; i < 90; i++) {
@@ -79,7 +85,7 @@ export const drawSky = (c: C, light: Light, v: View) => {
     }
     c.globalAlpha = 1;
   }
-  c.globalAlpha = clamp(1.6 - night * 1.6, 0, 1);
+  c.globalAlpha = clamp(1.6 - night * 1.6, 0, 1) * (1 - (v.haze ?? 0) * 0.94);
   dot(c, '#fff4c81f', sun.x, sun.y, 118 * s);
   dot(c, '#fff4c840', sun.x, sun.y, (78 + Math.sin(time) * 2) * s);
   dot(c, sun.low > 0.7 ? '#ffd9a0' : '#fffbe6', sun.x, sun.y, 46 * s);

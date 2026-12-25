@@ -5,16 +5,24 @@ import { blend, clamp, drawDusk, drawRoad, drawSky, lights, type Light } from '.
 export type Hour = 'dawn' | 'day' | 'sunset' | 'night';
 export const HOURS: Hour[] = ['dawn', 'day', 'sunset', 'night'];
 
-const HOUR_LIGHT: Record<Hour, Light> = {
+/** The visitor's own time of day. */
+export const hourNow = (): Hour => {
+  const h = new Date().getHours();
+  if (h >= 5 && h < 10) return 'dawn';
+  if (h >= 10 && h < 17) return 'day';
+  return h >= 17 && h < 20 ? 'sunset' : 'night';
+};
+
+export const HOUR_LIGHT: Record<Hour, Light> = {
   dawn: { ...lights.jimma, near: '#6b9a68', ground: '#7d9f56', edge: '#5f8144' },
   day: lights.idaho,
   sunset: { ...lights.sunnyvale, near: '#7e5a62', ground: '#8f7a4e', edge: '#6d5c3c' },
   night: lights.next,
 };
-const HOUR_SUN: Record<Hour, [number, number]> = { dawn: [0.7, 0.6], day: [0.8, 0.24], sunset: [0.66, 0.84], night: [0.6, 1.2] };
+export const HOUR_SUN: Record<Hour, [number, number]> = { dawn: [0.7, 0.6], day: [0.8, 0.24], sunset: [0.66, 0.84], night: [0.6, 1.2] };
 
 /** For the pictures beside each job: the middle of the scene, and how many bags are on the roof by then. */
-const FRAME: Record<Stop['id'], [number, number]> = {
+export const FRAME: Record<Stop['id'], [number, number]> = {
   jimma: [190, 1], addis: [90, 3], amsterdam: [-70, 7], idaho: [60, 12], lab: [20, 14], sunnyvale: [60, 16], next: [110, 16],
 };
 
@@ -137,7 +145,7 @@ export class Postcard {
 }
 
 /** Where the trees stand behind the parked minibus, and their size. The small ones are bushes. */
-const TREES = [[0.03, 1.2], [0.075, 0.9], [0.12, 0.6], [0.36, 0.62], [0.41, 1.05], [0.445, 1.4], [0.485, 0.95], [0.72, 0.65], [0.78, 1.15], [0.815, 1.5], [0.86, 1], [0.93, 0.7], [0.985, 1.3]];
+export const TREES = [[0.03, 1.2], [0.075, 0.9], [0.12, 0.6], [0.36, 0.62], [0.41, 1.05], [0.445, 1.4], [0.485, 0.95], [0.72, 0.65], [0.78, 1.15], [0.815, 1.5], [0.86, 1], [0.93, 0.7], [0.985, 1.3]];
 
 /** The landscape behind the name. It opens at the visitor's own time of day. */
 export class Landscape extends Postcard {

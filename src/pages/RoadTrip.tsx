@@ -6,6 +6,9 @@ import './roadtrip.css';
 
 const KEYS: Record<string, Key> = { ArrowLeft: 'left', a: 'left', ArrowRight: 'right', d: 'right', ArrowUp: 'hop', w: 'hop' };
 
+/** Minutes and seconds, with tenths. */
+const clock = (t: number) => `${Math.floor(t / 60)}:${(Math.floor((t % 60) * 10) / 10).toFixed(1).padStart(4, '0')}`;
+
 const Arrow = ({ turn }: { turn: number }) => (
   <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" style={{ transform: `rotate(${turn}deg)` }}>
     <path d="M5 13h15M13 5l8 8-8 8" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -17,8 +20,8 @@ const RoadTrip = () => {
   const road = useRef<Road>();
   const [still] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [touch] = useState(() => window.matchMedia('(hover: none)').matches);
-  const [state, setState] = useState<RoadState>({ x: 400, stop: null, skills: [], blocked: false });
-  const { stop, skills, blocked, x } = state;
+  const [state, setState] = useState<RoadState>({ x: 400, stop: null, skills: [], blocked: false, coffee: false, buzz: 0, time: 0, best: null, result: null });
+  const { stop, skills, blocked, x, coffee, buzz, time, best, result } = state;
   const here = stop === null ? null : stops[stop];
   const next = stops.find((s) => s.x > x);
   const packed = skills.length === pickups.length;
@@ -33,6 +36,9 @@ const RoadTrip = () => {
       if (key) {
         e.preventDefault();
         if (!e.repeat) r.press(key, down);
+      } else if (e.key === 'ArrowDown' || e.key === 's') {
+        e.preventDefault();
+        if (down && !e.repeat) r.drink();
       } else if (e.key === ' ' && !(e.target as Element).closest?.('button, a')) {
         e.preventDefault();
         if (down && !e.repeat) r.honk();
@@ -67,6 +73,16 @@ const RoadTrip = () => {
             <>
               <h2>Hi, I’m Tollan. Hop in.</h2>
               <p>{touch ? 'Hold the arrows to drive through the last eight years. Hop for the high ones.' : 'Drive with the left and right arrow keys, hop with up, and honk with Space. It’s the last eight years, start to finish.'}</p>
+              {!still && <p>{best ? `Your best time is ${clock(best)}. Look out for your own ghost.` : 'The clock starts when you do.'}</p>}
+            </>
+          ) : coffee ? (
+            <>
+              <h2>Stop for coffee?</h2>
+              <p>It grows wild in the forests around Jimma, and a cup makes the minibus faster.</p>
+              <p className="go"><button type="button" onClick={(e) => {
+                road.current?.drink();
+                e.currentTarget.blur();
+              }}>{touch ? 'Have a cup' : 'Have a cup, or press down'}</button></p>
             </>
           ) : blocked ? (
             <>
@@ -82,7 +98,12 @@ const RoadTrip = () => {
               {here.id === 'next' && (
                 <>
                   <p className="go"><a href={`mailto:${email}`}>{email}</a><a href={links.resume}>Résumé</a><a href={links.linkedin}>LinkedIn</a></p>
+                  {result && time !== null && <p><b>{clock(time)}{result === 'record' ? ', your best time so far.' : `. Your best is still ${clock(best ?? time)}.`}</b></p>}
                   <p>{packed ? 'You picked up every skill on the way. That’s a full roof.' : `You picked up ${skills.length} of ${pickups.length} skills. The rest are still out there.`}</p>
+                  <p className="go"><button type="button" onClick={(e) => {
+                    road.current?.restart();
+                    e.currentTarget.blur();
+                  }}>{still ? 'Start again' : 'Drive it again'}</button></p>
                 </>
               )}
             </div>
@@ -93,7 +114,11 @@ const RoadTrip = () => {
       </main>
 
       <div className="dash">
-        <p className="bags"><b>{skills.length}</b> of {pickups.length} skills on the roof</p>
+        <p className="bags">
+          <span><b>{skills.length}</b> of {pickups.length} skills on the roof</span>
+          {!still && time !== null && <span className="clock" aria-hidden="true">{clock(time)}</span>}
+          {buzz > 0 && <span className="buzz">Coffee, {buzz}</span>}
+        </p>
         <nav aria-label="Stops">
           <i style={{ left: `${(x / roadEnd) * 100}%` }} />
           {stops.map((s, i) => (
