@@ -90,7 +90,7 @@
 .won:not(.dark) .egg svg:first-of-type { animation: dance 0.46s ease-in-out infinite alternate; transform-origin: 50% 100%; }
 .won:not(.dark) .egg:nth-of-type(even) svg:first-of-type { animation-delay: -0.23s; }
 @keyframes dance { from { transform: translateY(0) rotate(-6deg); } to { transform: translateY(-9px) rotate(6deg); } }
-.won:not(.dark) main::after { content: ''; position: fixed; inset: -30%; z-index: 0; pointer-events: none; mix-blend-mode: soft-light; background: conic-gradient(from 0deg, #ff5a8a, #ffd45c, #4be0b0, #5aa9ff, #ff5a8a); animation: spin-room 14s linear infinite; opacity: 0.55; }
+.won:not(.dark) main::after { content: ''; position: fixed; top: calc(50% - 75vmax); left: calc(50% - 75vmax); width: 150vmax; height: 150vmax; z-index: 0; pointer-events: none; mix-blend-mode: soft-light; background: conic-gradient(from 0deg, #ff5a8a, #ffd45c, #4be0b0, #5aa9ff, #ff5a8a); animation: spin-room 14s linear infinite; opacity: 0.55; }
 @keyframes spin-room { to { transform: rotate(360deg); } }
 
 /* A window you can see from anywhere, and a poster */

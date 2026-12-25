@@ -44,6 +44,7 @@
 @media (max-width: 1300px) {
   :where(.sandy) .bar { inset: auto 0 0; justify-content: center; max-width: none; padding-bottom: calc(3px + env(safe-area-inset-bottom)); border-radius: 0; }
   :where(.sandy) .tip { bottom: 66px; }
+  .sandy .hero { min-height: max(620px, calc(100vh - 50px)); min-height: max(620px, calc(100svh - 50px)); }
 }
 @media (max-width: 1000px) {
   :where(.sandy) .paper { width: 100%; padding: 0; background: none; }
