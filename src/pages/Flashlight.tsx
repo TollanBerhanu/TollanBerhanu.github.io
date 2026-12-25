@@ -169,6 +169,8 @@ const Flashlight = () => {
   return (
     <div ref={room} className={`room${lights ? '' : ' dark'}${uv && !lights ? ' uv' : ''}${all ? ' won' : ''}`}>
       <main>
+        {/* First, so that everyone stands in front of it. */}
+        <div className="floor" />
         <div className="bulbs" aria-hidden="true">{Array.from({ length: 16 }, (_, i) => <i key={i} />)}</div>
 
         <section className="start">
@@ -225,7 +227,6 @@ const Flashlight = () => {
           <div className="hole" aria-hidden="true" />
           {egg('mouse', 'Something small by the wall', <Mouse />, true)}
         </section>
-        <div className="floor" />
       </main>
 
       <canvas ref={canvas} className="night" aria-hidden="true" />
