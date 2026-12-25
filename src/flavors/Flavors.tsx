@@ -19,7 +19,8 @@ const Flavors = () => {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape' || e.defaultPrevented) return;
+      // An open card takes the first Escape.
+      if (e.key !== 'Escape' || e.defaultPrevented || document.querySelector('dialog[open]')) return;
       if (open) {
         setOpen(false);
         button.current?.focus();
