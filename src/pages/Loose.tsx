@@ -37,7 +37,7 @@ const Minibus = () => {
 };
 
 const photos: { id: Stop['id']; reading: Reading }[] = [
-  ...jobs.map((job) => ({ id: job.scene, reading: { title: job.company, detail: `${job.role}, ${job.when}, ${job.where}`, text: job.points.length > 1 ? [job.story, ...job.points] : [job.story] } })),
+  ...jobs.map((job) => ({ id: job.scene, reading: { title: job.company, detail: `${job.role}, ${job.when}, ${job.where}`, text: job.points.length > 1 ? job.points : [job.story] } })),
   { id: 'jimma' as const, reading: { title: education[1].title, detail: education[1].detail, text: [education[1].about, `After that: ${education[0].detail} at the ${education[0].title}. ${education[0].about}`] } },
 ];
 const bags = skills.flatMap(([, list]) => list.split(', '));
