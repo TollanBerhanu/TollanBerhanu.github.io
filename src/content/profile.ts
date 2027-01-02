@@ -15,6 +15,15 @@ export const email = 'tollanberhanu@gmail.com';
 export const intro =
   'Hi, I’m Tollan. I’m a software engineer, and most of my recent work has been on AI agents. I just finished my master’s in computer science at the University of Idaho, and I spent last summer at Uber working on an internal support agent.';
 
+/** What to call a link, and where it goes. */
+export type LinkTo = [label: string, href: string];
+
+const inlStory: LinkTo = ['INL’s story', 'https://inl.gov/feature-story/foresight-an-ai-enabled-framework-for-critical-materials-supply-chain-resilience/'];
+const doePage: LinkTo = ['Department of Energy page', 'https://www.energy.gov/undersecretaryforscience/genesis-mission/securing-americas-critical-minerals-supply'];
+const ae3gisPaper: LinkTo = ['Paper', 'https://www.mdpi.com/1999-5903/18/3/166'];
+const ae3gisCode: LinkTo = ['Code', 'https://github.com/UoIShieldLabs/AE3GISv3'];
+const unicor: LinkTo = ['UniCor on GitHub', 'https://github.com/TollanBerhanu/Uni-Cor-Desktop'];
+
 export interface Job {
   company: string;
   /** Which drawing goes with it, from lib/scenery.ts. */
@@ -25,6 +34,7 @@ export interface Job {
   when: string;
   where: string;
   points: string[];
+  links?: LinkTo[];
 }
 
 export const jobs: Job[] = [
@@ -50,11 +60,12 @@ export const jobs: Job[] = [
     when: 'November 2025 to April 2026',
     where: 'Idaho Falls, ID',
     points: [
-      'Built FORESIGHT AI, a multi-agent platform for predicting disruptions in critical mineral supply chains.',
+      'Built FORESIGHT AI, a multi-agent platform for predicting disruptions in critical mineral supply chains, featured in the U.S. Department of Energy’s Genesis Mission.',
       'As the project’s only software engineer, replaced an early Streamlit prototype with a Next.js frontend, a FastAPI backend and a PostgreSQL database.',
       'Combined document search with a knowledge graph that links materials, companies, countries and policies, so the agents can follow how a disruption spreads.',
       'Connected five LangGraph agents through MCP to answer questions from documents, live web search, academic papers and price forecasts, with sources cited in every answer.',
     ],
+    links: [inlStory, doePage],
   },
   {
     company: 'University of Idaho',
@@ -70,6 +81,7 @@ export const jobs: Job[] = [
       'Built an AI assistant and MCP server that design networks, launch labs and write tutorials from plain-language requests.',
       'Led a team of undergraduate developers and published the work as first author.',
     ],
+    links: [ae3gisPaper, ae3gisCode],
   },
   {
     company: 'SingularityNET',
@@ -84,6 +96,7 @@ export const jobs: Job[] = [
       'Created a tool that uses LLMs to turn open-source biomedical datasets into knowledge graphs.',
       'Wrote Cardano smart contracts in Haskell to mint and exchange the Cogito stablecoin.',
     ],
+    links: [['The search engine on GitHub', 'https://github.com/iCog-Labs-Dev/semantic-search-engine']],
   },
   {
     company: 'iCog Labs',
@@ -92,7 +105,8 @@ export const jobs: Job[] = [
     role: 'Machine Learning Engineer Intern',
     when: 'October 2022 to January 2023',
     where: 'Addis Ababa, Ethiopia',
-    points: ['Trained a TensorFlow model on gene expression data to identify leukemia types with over 90% accuracy.'],
+    points: ['Trained a model on gene expression data to identify leukemia types with over 90% accuracy.'],
+    links: [['The model on GitHub', 'https://github.com/TollanBerhanu/ML-Leukemia-Disease-Classification']],
   },
 ];
 
@@ -102,7 +116,8 @@ export interface Project {
   name?: string;
   detail: string;
   about: string;
-  href?: string;
+  /** For a project, its title goes to the first one too. */
+  links?: LinkTo[];
 }
 
 export const projects: Project[] = [
@@ -111,33 +126,35 @@ export const projects: Project[] = [
     name: 'AE3GIS',
     detail: 'Future Internet, 2026',
     about: 'An open-source platform where students practice attacking and defending industrial control systems in virtual networks.',
-    href: 'https://www.mdpi.com/1999-5903/18/3/166',
+    links: [ae3gisPaper, ae3gisCode],
   },
   {
     title: 'Evaluating Agentic Penetration Testing Frameworks in Red vs Blue Exercises',
     name: 'AI agents, red team against blue team',
-    detail: 'SSRN, 2026',
+    detail: 'SSRN preprint, 2026',
     about: 'A study of how well AI agents work on both sides of a cyberattack, breaking into a network and then investigating the breach.',
+    links: [['Paper', 'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6749360']],
   },
   {
     title: 'AgentRed: Towards an Agent-Based Approach to Automated Network Attack Traffic Generation',
     name: 'AgentRed',
     detail: 'Algorithms, 2026',
     about: 'An AI agent that turns plain-language requests into realistic network attack traffic for cybersecurity research.',
-    href: 'https://www.mdpi.com/1999-4893/19/1/43',
+    links: [['Paper', 'https://www.mdpi.com/1999-4893/19/1/43']],
   },
   {
     title: 'FORESIGHT AI: Critical Mineral Supply Chain Analysis',
     name: 'FORESIGHT AI',
     detail: 'IEEE Industrial Electronics Society Conference, 2026',
     about: 'An AI platform that draws on reports, news and research to assess supply risks and forecast prices for critical minerals.',
-    href: 'https://inl.gov/feature-story/foresight-an-ai-enabled-framework-for-critical-materials-supply-chain-resilience/',
+    links: [inlStory, doePage],
   },
   {
     title: 'CyCon: No-Code Machine Learning Platform',
     name: 'CyCon',
     detail: 'National Science Foundation, 2024',
     about: 'A web app that lets researchers prepare data and build, train and evaluate machine learning models without writing code.',
+    links: [['Website', 'https://cycon.nkn.uidaho.edu/']],
   },
 ];
 
@@ -151,6 +168,7 @@ export const education: Project[] = [
     title: 'Jimma University',
     detail: 'B.S. in Software Engineering, 2018 to 2022, Jimma, Ethiopia',
     about: 'GPA 3.97, with the Gold Medal for the highest GPA in the department. My capstone was UniCor, a desktop app that grades paper exams using OCR and natural language processing.',
+    links: [unicor],
   },
 ];
 

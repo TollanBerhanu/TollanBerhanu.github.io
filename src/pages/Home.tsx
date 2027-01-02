@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Land from '@/components/Land';
+import LinkRow from '@/components/LinkRow';
 import { education, email, intro, jobs, links, projects, skills } from '@/content/profile';
 import type { Stop } from '@/content/roadTrip';
 import { hourNow, HOURS, Postcard } from '@/lib/postcard';
@@ -66,6 +67,7 @@ const Home = () => (
                   {job.points.map((point) => <p key={point}>{point}</p>)}
                 </details>
               )}
+              <LinkRow links={job.links} />
             </div>
           </article>
         ))}
@@ -81,6 +83,7 @@ const Home = () => (
                 <h3>{school.title}</h3>
                 <p className="detail">{school.detail}</p>
                 <p>{school.about}</p>
+                <LinkRow links={school.links} />
               </div>
             ))}
           </div>
@@ -93,9 +96,10 @@ const Home = () => (
           {projects.map((p, i) => (
             <article key={p.title}>
               <ProjectArt index={i} />
-              <h3>{p.href ? <a href={p.href}>{p.name}</a> : p.name}</h3>
+              <h3>{p.links ? <a href={p.links[0][1]}>{p.name}</a> : p.name}</h3>
               <p className="detail">{p.detail}</p>
               <p>{p.about}</p>
+              <LinkRow links={p.links} />
             </article>
           ))}
         </div>

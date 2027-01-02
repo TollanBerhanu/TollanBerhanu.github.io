@@ -37,7 +37,7 @@ export const stops: Stop[] = [
   {
     id: 'lab', x: 9360, place: 'Idaho National Laboratory', short: 'The lab', when: '2025 to 2026', title: 'FORESIGHT AI',
     story: 'I built a group of AI agents that work out how a disruption spreads through critical mineral supply chains. Every answer cites its sources.',
-    links: [['Read INL’s story', 'https://inl.gov/feature-story/foresight-an-ai-enabled-framework-for-critical-materials-supply-chain-resilience/']],
+    links: [['Read INL’s story', 'https://inl.gov/feature-story/foresight-an-ai-enabled-framework-for-critical-materials-supply-chain-resilience/'], ['Department of Energy page', 'https://www.energy.gov/undersecretaryforscience/genesis-mission/securing-americas-critical-minerals-supply']],
   },
   {
     id: 'sunnyvale', x: 11060, place: 'Sunnyvale, California', short: 'Sunnyvale', when: 'Summer 2026', title: 'A summer at Uber',
@@ -60,7 +60,7 @@ export const rain = { from: 4250, to: 6500, edge: 420 };
 
 /** Skills to pick up, where they float and how high. High ones need a hop. */
 export const pickups: [string, number, number][] = [
-  ['Java', 960, 60], ['Python', 1980, 175], ['TensorFlow', 2920, 60], ['Haskell', 3860, 170], ['Flask', 4560, 60], ['RAG', 5380, 175], ['Neo4j', 5640, 60],
+  ['Java', 960, 60], ['Python', 1980, 175], ['scikit-learn', 2920, 60], ['Haskell', 3860, 170], ['Flask', 4560, 60], ['RAG', 5380, 175], ['Neo4j', 5640, 60],
   ['TypeScript', 6440, 170], ['React', 7250, 60], ['FastAPI', 8060, 175], ['Docker', 8300, 60], ['MCP', 8720, 175], ['LangGraph', 9760, 60], ['PostgreSQL', 10160, 175],
   ['Arize', 11480, 60], ['AWS', 11900, 175],
 ];

@@ -1,14 +1,11 @@
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
 
-const redirectPath = sessionStorage.getItem('gh_redirect');
-if (redirectPath) {
-	sessionStorage.removeItem('gh_redirect');
-	window.history.replaceState(null, '', redirectPath);
-}
-
-createRoot(document.getElementById('root')!).render(<App />);
+// The homepage and the links page arrive with their text in place. The flavors start empty.
+const root = document.getElementById('root')!;
+if (root.hasChildNodes()) hydrateRoot(root, <App />);
+else createRoot(root).render(<App />);
 
 // After an update, a page that was already open asks for files that may be gone. Loading it again gets the new ones.
 window.addEventListener('vite:preloadError', (e) => {

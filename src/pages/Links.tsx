@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import Land from '@/components/Land';
 import { email, links } from '@/content/profile';
@@ -34,13 +34,6 @@ const items: [name: string, href: string, note: string, ground: string, art: Rea
 /** Every profile on one page. Nothing on the site links here; it's for sharing. */
 const Links = () => {
   const [hour] = useState(hourNow);
-  useEffect(() => {
-    const previous = document.title;
-    document.title = 'Tollan Berhanu | Links';
-    return () => {
-      document.title = previous;
-    };
-  }, []);
 
   return (
     <div className="home">
@@ -50,9 +43,9 @@ const Links = () => {
         <p>Software engineer. Find me here.</p>
         <ul>
           {items.map(([name, href, note, ground, art]) => (
-            <li key={name}><a href={href}><Tile ground={ground}>{art}</Tile><span><b>{name}</b>{note}</span></a></li>
+            <li key={name}><a href={href}><Tile ground={ground}>{art}</Tile><span><b>{name}</b> {note}</span></a></li>
           ))}
-          <li><Link to="/"><Icon of="Home" /><span><b>Home</b>My full site</span></Link></li>
+          <li><Link to="/"><Icon of="Home" /><span><b>Home</b> My full site</span></Link></li>
         </ul>
       </main>
     </div>

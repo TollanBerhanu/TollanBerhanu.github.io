@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import LinkRow from '@/components/LinkRow';
 import SandTable from '@/components/SandTable';
 import { education, email, intro, jobs, links, projects, skills, type Project } from '@/content/profile';
 import { lightOf, PLACES, type Place } from '@/lib/places';
@@ -7,11 +8,12 @@ import './sand.css';
 
 const SECTIONS = ['Experience', 'Projects', 'Education', 'Skills', 'Contact'].map((label) => ({ label, id: label.toLowerCase() }));
 
-const Entry = ({ title, detail, about, href }: Project) => (
+const Entry = ({ title, detail, about, links, href }: Project & { href?: string }) => (
   <article className="entry">
     <h3>{href ? <a href={href}>{title}</a> : title}</h3>
     <p className="detail">{detail}</p>
     <p>{about}</p>
+    <LinkRow links={links} />
   </article>
 );
 
@@ -75,6 +77,7 @@ const Sand = () => {
                   <h3>{job.company}</h3>
                   <p className="detail">{job.role}, {job.when}, {job.where}</p>
                   <ul>{job.points.map((point) => <li key={point}>{point}</li>)}</ul>
+                  <LinkRow links={job.links} />
                 </article>
               </div>
             ))}
@@ -82,7 +85,7 @@ const Sand = () => {
 
           <section id="projects" data-place="lab">
             <h2>Projects and publications</h2>
-            {projects.map((p) => <Entry key={p.title} {...p} />)}
+            {projects.map((p) => <Entry key={p.title} {...p} href={p.links?.[0][1]} />)}
           </section>
 
           <div data-place="jimma">

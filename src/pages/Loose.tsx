@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
-import { education, email, intro, jobs, links, projects, skills } from '@/content/profile';
+import LinkRow from '@/components/LinkRow';
+import { education, email, intro, jobs, links, projects, skills, type LinkTo } from '@/content/profile';
 import type { Stop } from '@/content/roadTrip';
 import { Loose as Physics, type Pull } from '@/lib/loose';
 import { arrange, type Arrangement } from '@/lib/loose-layout';
@@ -14,7 +15,7 @@ const PULLS: Record<Pull, { label: string; next: Pull }> = {
   up: { label: 'Gravity: up', next: 'down' },
 };
 
-interface Reading { title: string; detail: string; text: string[]; href?: string }
+interface Reading { title: string; detail: string; text: string[]; links?: LinkTo[] }
 
 const Photo = ({ id }: { id: Stop['id'] }) => {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -37,8 +38,8 @@ const Minibus = () => {
 };
 
 const photos: { id: Stop['id']; reading: Reading }[] = [
-  ...jobs.map((job) => ({ id: job.scene, reading: { title: job.company, detail: `${job.role}, ${job.when}, ${job.where}`, text: job.points.length > 1 ? job.points : [job.story] } })),
-  { id: 'jimma' as const, reading: { title: education[1].title, detail: education[1].detail, text: [education[1].about, `After that: ${education[0].detail} at the ${education[0].title}. ${education[0].about}`] } },
+  ...jobs.map((job) => ({ id: job.scene, reading: { title: job.company, detail: `${job.role}, ${job.when}, ${job.where}`, text: job.points.length > 1 ? job.points : [job.story], links: job.links } })),
+  { id: 'jimma' as const, reading: { title: education[1].title, detail: education[1].detail, text: [education[1].about, `After that: ${education[0].detail} at the ${education[0].title}. ${education[0].about}`], links: education[1].links } },
 ];
 const bags = skills.flatMap(([, list]) => list.split(', '));
 
@@ -140,7 +141,7 @@ const Loose = () => {
           <button key={id} type="button" data-loose="" className="photo" style={spot(`photo${i}`)} onClick={() => read(r)}><Photo id={id} /><span>{r.title}</span></button>
         ))}
         {projects.map((p, i) => (
-          <button key={p.title} type="button" data-loose="" className="photo" style={spot(`frame${i}`)} onClick={() => read({ title: p.name ?? p.title, detail: p.detail, text: [p.about], href: p.href })}><ProjectArt index={i} /><span>{p.name}</span></button>
+          <button key={p.title} type="button" data-loose="" className="photo" style={spot(`frame${i}`)} onClick={() => read({ title: p.name ?? p.title, detail: p.detail, text: [p.about], links: p.links })}><ProjectArt index={i} /><span>{p.name}</span></button>
         ))}
         <i data-loose="bus" className="van" style={spot('van')} aria-hidden="true" onClick={poke}><Minibus /></i>
         {bags.map((bag, i) => <span key={bag} data-loose="" className="bag" style={spot(`bag${i}`)} onClick={poke}>{bag}</span>)}
@@ -163,7 +164,7 @@ const Loose = () => {
             <h2>{reading.title}</h2>
             <p className="detail">{reading.detail}</p>
             {reading.text.map((t) => <p key={t}>{t}</p>)}
-            {reading.href && <p><a href={reading.href}>Read about it</a></p>}
+            <LinkRow links={reading.links} />
             <button type="button" onClick={() => paper.current?.close()}>Close</button>
           </div>
         )}

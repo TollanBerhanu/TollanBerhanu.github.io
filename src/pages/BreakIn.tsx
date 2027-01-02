@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import LinkRow from '@/components/LinkRow';
 import { email, links, projects } from '@/content/profile';
 import { levels } from '@/content/breakIn';
 import { Archipelago, type Spot } from '@/lib/archipelago';
@@ -179,7 +180,8 @@ const BreakIn = () => {
                 <ProjectArt index={number} />
                 <h3>{project.name}</h3>
                 <p className="detail">{project.detail}</p>
-                <p>{project.about}{project.href && <> <a href={project.href}>Read about it</a></>}</p>
+                <p>{project.about}</p>
+                <LinkRow links={project.links} />
                 {finished && <p className="all"><b>That’s the whole coast defended.</b> I do this for real, too: <a href={`mailto:${email}`}>{email}</a> or my <a href={links.resume}>résumé</a>.</p>}
                 <p className="go">
                   {number < levels.length - 1 && <button type="button" onClick={() => start(number + 1)}>Next level</button>}

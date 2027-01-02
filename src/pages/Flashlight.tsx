@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import LinkRow from '@/components/LinkRow';
 import { education, email, intro, jobs, links, projects, skills, type Job, type Project } from '@/content/profile';
 import { Torch } from '@/lib/torch';
 import { Cat, CatEyes, Chip, Coin, Duck, Exam, Ghost, Medal, Moth, Mouse, Paw, Portrait, Poster, Sleeper, Spider, TorchBody, Window } from './flashlight-art';
@@ -35,14 +36,16 @@ const JobPaper = ({ job, tilt }: { job: Job; tilt: number }) => (
     <h3>{job.company}</h3>
     <p className="detail">{job.role}, {job.when}, {job.where}</p>
     <ul>{job.points.map((point) => <li key={point}>{point}</li>)}</ul>
+    <LinkRow links={job.links} />
   </Paper>
 );
 
-const ProjectPaper = ({ p, tilt }: { p: Project; tilt: number }) => (
+const ProjectPaper = ({ p, tilt, href }: { p: Project; tilt: number; href?: string }) => (
   <Paper tilt={tilt}>
-    <h3>{p.href ? <a href={p.href}>{p.title}</a> : p.title}</h3>
+    <h3>{href ? <a href={href}>{p.title}</a> : p.title}</h3>
     <p className="detail">{p.detail}</p>
     <p>{p.about}</p>
+    <LinkRow links={p.links} />
   </Paper>
 );
 
@@ -203,7 +206,7 @@ const Flashlight = () => {
         <section className="wall">
           {egg('spider', 'A thread hanging from the ceiling', <><i /><Spider /></>, true)}
           <h2>Projects and publications</h2>
-          <div className="board">{projects.map((p, i) => <ProjectPaper key={p.title} p={p} tilt={[-1.1, 0.8, 0.5, -0.7, 1][i % 5]} />)}</div>
+          <div className="board">{projects.map((p, i) => <ProjectPaper key={p.title} p={p} href={p.links?.[0][1]} tilt={[-1.1, 0.8, 0.5, -0.7, 1][i % 5]} />)}</div>
         </section>
 
         <section className="wall">

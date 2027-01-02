@@ -1,21 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { pathOf } from '@/content/pages';
 import { Icon } from './icons';
 import { flavors } from './list';
 import './flavors.css';
 
 /** The button that switches between flavors. Escape goes back to the main page. */
 const Flavors = () => {
-  const { pathname, hash } = useLocation();
+  const pathname = pathOf(useLocation().pathname);
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
-    setOpen(false);
-    if (!hash) window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [pathname, hash]);
+  useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
