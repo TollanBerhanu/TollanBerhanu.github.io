@@ -1,29 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <title>Redirecting…</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <style>
-      body {
-        margin: 0;
-        display: grid;
-        place-items: center;
-        min-height: 100vh;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        background: #121212;
-        color: #f4f1e6;
-      }
-    </style>
-    <script>
-      (function redirectToRoot() {
-        var target = window.location.pathname + window.location.search + window.location.hash;
-        sessionStorage.setItem('gh_redirect', target);
-        window.location.replace('/?' + Date.now());
-      })();
-    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tollan Berhanu | Page not found</title>
+    <meta name="description" content="There’s no page at this address." />
+    <meta name="robots" content="noindex" />
+    <meta name="author" content="Tollan Berhanu" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101116" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400..700&family=Unbounded:wght@700&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="/assets/index-UBle8_rJ.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BFo4tth2.css">
   </head>
+
   <body>
-    <p>Redirecting…</p>
+    <div id="root"><!--$--><div class="home"><main class="top cards day"><canvas aria-hidden="true"></canvas><h1>Wrong turn</h1><p>There’s no page at this address.</p><p class="go"><a class="button" href="/">Go to the home page</a></p></main></div><!--/$--></div>
+    <script>((hour) => {
+  const top = document.querySelector(".home .top");
+  top == null ? void 0 : top.classList.replace("day", hour);
+  top == null ? void 0 : top.querySelectorAll(".hours button").forEach((b) => {
+    var _a;
+    return b.setAttribute("aria-pressed", String(((_a = b.textContent) == null ? void 0 : _a.toLowerCase()) === hour));
+  });
+})((() => {
+  const h = (/* @__PURE__ */ new Date()).getHours();
+  if (h >= 5 && h < 10) return "dawn";
+  if (h >= 10 && h < 17) return "day";
+  return h >= 17 && h < 20 ? "sunset" : "night";
+})())</script>
   </body>
 </html>
